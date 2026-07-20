@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b3d63">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
+<title>Preventivo Leasing Finanziario</title>
+<style>
+  :root{
+    --bg:#ffffff;
+    --bg-light:#f8f9fa;
+    --bg-card:#ffffff;
+    --primary:#1e3a8a;
+    --primary-dark:#1e2a4f;
+    --grey-dark:#2d3748;
+    --grey:#4a5568;
+    --grey-light:#718096;
+    --border:#e2e8f0;
+    --text:#1a202c;
+    --text-light:#4a5568;
+    --accent:#2563eb;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:#f0f2f5;
+    color:var(--text);
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:24px 20px 60px;}
+  
+  header.top{
+    background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+    color:#fff;
+    padding:32px 24px;
+    border-radius:8px;
+    margin-bottom:28px;
+    box-shadow:0 1px 3px rgba(30,58,138,.12);
+  }
+  header.top h1{margin:0 0 8px;font-size:1.5rem;line-height:1.2;font-weight:600;letter-spacing:-.5px;}
+  header.top p{margin:0;font-size:.95rem;opacity:.9;font-weight:400;}
+  
+  .card{
+    background:var(--bg-card);
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:24px;
+    margin-bottom:20px;
+    box-shadow:0 1px 2px rgba(0,0,0,.04);
+    transition:all .25s ease;
+  }
+  .card:hover{
+    border-color:var(--accent);
+    box-shadow:0 2px 4px rgba(0,0,0,.06);
+  }
+  .card h2{
+    font-size:1.1rem;
+    margin:0 0 16px;
+    color:var(--primary);
+    display:flex;align-items:center;gap:12px;
+    font-weight:600;letter-spacing:-.3px;
+  }
+  .card h2 .num{
+    background:var(--primary);
+    color:#fff;
+    width:32px;height:32px;border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:.85rem;flex:none;font-weight:600;
+  }
+  .card.flash-loaded{animation:flashLoaded 1.4s ease-out;}
+  @keyframes flashLoaded{
+    0%{box-shadow:0 0 0 2px rgba(37,99,235,.15);}
+    100%{box-shadow:0 1px 2px rgba(0,0,0,.04);}
+  }
+  
+  .grid{display:grid;grid-template-columns:1fr;gap:12px;}
+  @media(min-width:640px){.grid.cols2{grid-template-columns:1fr 1fr;}}
+  @media(min-width:640px){.grid.cols3{grid-template-columns:1fr 1fr 1fr;}}
+  
+  label{display:block;font-size:.75rem;font-weight:600;color:var(--primary);margin-bottom:8px;text-transform:uppercase;letter-spacing:.4px;}
+  input[type=text],input[type=number],select,textarea,input[type=date]{
+    width:100%;
+    padding:10px 12px;
+    border:1px solid var(--border);
+    border-radius:6px;
+    font-size:.95rem;
+    background:var(--bg-light);
+    color:var(--text);
+    transition:all .2s ease;
+    font-family:inherit;
+  }
+  input:focus,select:focus,textarea:focus{
+    outline:none;
+    border-color:var(--accent);
+    box-shadow:0 0 0 3px rgba(37,99,235,.1);
+    background:var(--bg-card);
+  }
+  .field{margin-bottom:2px;}
+  .hint{font-size:.7rem;color:var(--text-light);margin-top:6px;font-weight:400;}
+  
+  .toggle-group{display:flex;gap:8px;background:transparent;}
+  .toggle-group div{
+    flex:1;text-align:center;padding:10px 12px;cursor:pointer;font-weight:600;font-size:.85rem;
+    background:var(--bg-light);color:var(--text-light);transition:all .2s ease;
+    border-radius:6px;border:1px solid var(--border);
+  }
+  .toggle-group div.active{
+    background:var(--primary);
+    color:#fff;
+    border-color:var(--primary);
+    box-shadow:0 2px 4px rgba(30,58,138,.15);
+  }
+  .toggle-group div:hover:not(.active){
+    border-color:var(--accent);
+    background:#f9fafb;
+  }
+  
+  .section-intro{
+    font-size:.85rem;
+    color:var(--text-light);
+    margin-bottom:14px;
+    font-weight:500;
+    padding:0;
+  }
+  
+  table.rates{width:100%;border-collapse:collapse;font-size:.82rem;}
+  table.rates th,table.rates td{padding:12px;text-align:right;border-bottom:1px solid var(--border);line-height:1.5;color:var(--text);}
+  table.rates th:first-child,table.rates td:first-child{text-align:left;}
+  table.rates thead th{
+    background:var(--bg-light);
+    color:var(--primary);
+    font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;
+    font-weight:700;padding:14px 12px;
+  }
+  table.rates tbody tr:hover{background:#f9fafb;}
+  table.rates tbody tr.selected{background:#eef2ff;border-left:3px solid var(--accent);}
+  table.rates td.pick{text-align:center;padding:10px;}
+  .radiopick{cursor:pointer;accent-color:var(--primary);}
+  
+  .result-card{
+    background:var(--bg-light);
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:20px;
+    margin-top:16px;
+    box-shadow:0 1px 2px rgba(0,0,0,.04);
+  }
+  .result-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;font-size:.9rem;}
+  .result-row .label{color:var(--text-light);font-weight:500;}
+  .result-row .value{font-weight:700;color:var(--primary);text-align:right;}
+  .result-row.highlight{padding:16px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin:6px 0;}
+  .result-row.total{font-size:1.1rem;color:var(--primary-dark);font-weight:700;padding-top:14px;}
+  
+  .summary-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px;}
+  @media(min-width:640px){.summary-grid{grid-template-columns:1fr 1fr;}}
+  .summary-box{
+    background:var(--bg-light);border:1px solid var(--border);border-radius:8px;
+    padding:16px;
+    transition:all .2s ease;
+  }
+  .summary-box:hover{border-color:var(--accent);box-shadow:0 2px 4px rgba(37,99,235,.1);}
+  .summary-box .sb-label{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--text-light);margin-bottom:8px;}
+  .summary-box .sb-value{font-size:1.3rem;font-weight:700;color:var(--primary);}
+  .summary-box.accent{border-color:var(--accent);background:rgba(37,99,235,.03);}
+  .summary-box.accent .sb-label{color:var(--primary);}
+  
+  .info-list{font-size:.85rem;color:var(--text);line-height:1.8;margin:0;padding:0;list-style:none;}
+  .info-list li{padding:12px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:16px;}
+  .info-list li:last-child{border-bottom:none;}
+  .info-list li span.lbl{color:var(--text-light);font-weight:500;}
+  .info-list li span.val{font-weight:600;text-align:right;color:var(--primary);}
+  
+  .warn{
+    background:#fef3c7;border:1px solid #fcd34d;color:#92400e;
+    border-radius:8px;padding:14px 16px;font-size:.85rem;font-weight:500;
+  }
+  .warn strong{color:#78350f;font-weight:600;}
+  
+  .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px;padding:0 12px;}
+  button.primary{
+    background:var(--primary);
+    color:#fff;border:none;border-radius:6px;
+    padding:12px 24px;font-size:.9rem;font-weight:600;cursor:pointer;flex:1;min-width:140px;
+    transition:all .2s ease;box-shadow:0 2px 4px rgba(30,58,138,.15);
+  }
+  button.primary:hover{background:var(--primary-dark);transform:translateY(-1px);box-shadow:0 4px 8px rgba(30,58,138,.2);}
+  button.primary:active{transform:translateY(0);}
+  
+  button.secondary{
+    background:var(--bg-light);color:var(--primary);border:1px solid var(--border);border-radius:6px;
+    padding:11px 22px;font-size:.9rem;font-weight:600;cursor:pointer;flex:1;min-width:140px;
+    transition:all .2s ease;
+  }
+  button.secondary:hover{border-color:var(--accent);background:#fff;}
+  button.secondary:active{transform:translateY(1px);}
+  
+  button.accentbtn{
+    background:var(--accent);color:#fff;border:none;border-radius:6px;
+    padding:11px 22px;font-size:.9rem;font-weight:600;cursor:pointer;flex:1;min-width:140px;
+    transition:all .2s ease;box-shadow:0 2px 4px rgba(37,99,235,.15);
+  }
+  button.accentbtn:hover{background:#1d4ed8;transform:translateY(-1px);box-shadow:0 4px 8px rgba(37,99,235,.2);}
+
+  footer.legal{font-size:.72rem;color:var(--text-light);text-align:center;margin-top:32px;line-height:1.6;}
+  
+  .disclaimer{
+    background:var(--bg-light);border:1px solid var(--border);border-radius:8px;
+    padding:14px 16px;margin-bottom:18px;
+    font-size:.75rem;color:var(--text-light);line-height:1.7;
+  }
+  .disclaimer strong{color:var(--text);}
+  
+  .scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .period-badge{
+    display:inline-block;background:var(--primary);color:#fff;
+    font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;
+    padding:6px 14px;border-radius:20px;margin-bottom:14px;
+  }
+  
+  .error-msg{
+    color:#dc2626;font-size:.85rem;font-weight:600;margin-top:6px;
+  }
+  
+  .archive-list{max-height:280px;overflow-y:auto;-webkit-overflow-scrolling:touch;margin-top:12px;}
+  .archive-item{
+    border:1px solid var(--border);border-radius:8px;padding:14px;margin-bottom:8px;
+    display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--bg-card);
+    transition:all .2s ease;
+  }
+  .archive-item:hover{border-color:var(--accent);box-shadow:0 2px 4px rgba(37,99,235,.1);}
+  .archive-item .ai-info{flex:1;min-width:0;}
+  .archive-item .ai-title{font-weight:600;font-size:.87rem;color:var(--primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .archive-item .ai-sub{font-size:.75rem;color:var(--text-light);margin-top:3px;}
+  .archive-item .ai-actions{display:flex;gap:6px;flex:none;}
+  .archive-item button{border:none;border-radius:6px;padding:7px 10px;font-size:.75rem;font-weight:600;cursor:pointer;}
+  .archive-item button.open-btn{background:var(--primary);color:#fff;}
+  .archive-item button.del-btn{background:#fee2e2;color:#991b1b;}
+  .archive-empty{font-size:.82rem;color:var(--text-light);text-align:center;padding:16px 0;}
+  
+  .print-only{display:none;}
+  
+  @media print{
+    body{background:#fff;color:#000;}
+    .no-print{display:none !important;}
+    .print-only{display:block !important;}
+    .wrap{max-width:100%;padding:0;}
+    header.top{background:#1e3a8a !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .card{background:#fff !important;box-shadow:none;border:1px solid #ddd;page-break-inside:avoid;}
+    #paramsCard{display:none !important;}
+    #resultsCard{display:none !important;}
+    table.rates{color:#000;}
+    table.rates thead th{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    tr.selected{background:#f0f0f0 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    input, textarea, select{border:none !important;background:transparent !important;padding:0 !important;}
+    input::placeholder, textarea::placeholder{display:none;}
+    @page{size:A4;margin:14mm;}
+  }
+</style></style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <h1 class="no-print">Preventivo Leasing Finanziario</h1>
+    <p class="no-print">Strumento ad uso interno di Geco Finance</p>
+    <h1 class="print-only" style="font-size:1.1rem;margin:0;">Leasing Finanziario</h1>
+    <p class="print-only" style="font-size:.9rem;margin:4px 0 0;opacity:.9;">Preventivo indicativo valido 30 giorni.</p>
+  </header>
+
+  <div class="disclaimer no-print">
+    <strong>Disclaimer:</strong> Il presente strumento è ad uso esclusivo della rete commerciale Geco Finance. È vietata la diffusione, copia o condivisione con soggetti non autorizzati. Calcoli ad uso indicativo, non costituiscono offerta contrattuale. Soggetto ad approvazione Alba Leasing.
+  </div>
+
+  <!-- DATI PREVENTIVO -->
+  <div class="card" id="datiPreventivoCard">
+    <h2><span class="num">1</span> Dati preventivo</h2>
+    <div class="grid cols2">
+      <div class="field">
+        <label>Cliente / Ragione Sociale</label>
+        <input type="text" id="clienteNome" placeholder="Es. Rossi Impianti Srl">
+      </div>
+      <div class="field">
+        <label>Referente cliente</label>
+        <input type="text" id="clienteRef" placeholder="Es. Mario Rossi">
+      </div>
+      <div class="field">
+        <label>Agente / Fornitore</label>
+        <input type="text" id="agente" placeholder="Nome e cognome">
+      </div>
+      <div class="field">
+        <label>Data preventivo</label>
+        <input type="date" id="dataPrev">
+      </div>
+      <div class="field" style="grid-column:1/-1;">
+        <label>Descrizione bene finanziato</label>
+        <input type="text" id="descrBene" placeholder="Es. Sistema fotovoltaico / Batteria di accumulo / Pompa di calore...">
+      </div>
+    </div>
+  </div>
+
+  <!-- PARAMETRI -->
+  <div class="card" id="paramsCard">
+    <h2><span class="num">2</span> Parametri di calcolo</h2>
+    
+    <div class="field">
+      <label>Valore imponibile (IVA escl.) – Min €5.000 / Max €500.000</label>
+      <input type="number" id="valore" value="50000" min="5000" max="500000" step="500">
+      <div class="hint">Per importi superiori a €500.000 contattare per quotazione personalizzata.</div>
+    </div>
+
+    <div class="field" style="margin-top:10px;">
+      <label>Durata contratto</label>
+      <div class="toggle-group" id="durationToggle">
+        <div data-v="36">36 mesi</div>
+        <div data-v="48" class="active">48 mesi</div>
+        <div data-v="60">60 mesi</div>
+        <div data-v="72">72 mesi</div>
+        <div data-v="84">84 mesi</div>
+      </div>
+    </div>
+
+    <div class="field" style="margin-top:10px;">
+      <label>Periodicità canoni</label>
+      <div class="toggle-group" id="periodicityToggle">
+        <div data-v="mensile" class="active">Mensile</div>
+        <div data-v="trimestrale">Trimestrale</div>
+      </div>
+    </div>
+
+    <div class="field" style="margin-top:10px;">
+      <label>Tipo tasso</label>
+      <div class="toggle-group" id="tassTypeToggle">
+        <div data-v="fisso" class="active">Fisso (IRS)</div>
+        <div data-v="indicizzato">Indicizzato (EURIBOR)</div>
+      </div>
+    </div>
+
+    <div class="field no-print" style="margin-top:10px;">
+      <label>Provvigione agente (%)</label>
+      <div class="toggle-group" id="commissionToggle">
+        <div data-v="0">0%</div>
+        <div data-v="0.005">0.5%</div>
+        <div data-v="0.01">1%</div>
+        <div data-v="0.015">1.5%</div>
+        <div data-v="0.02" class="active">2%</div>
+        <div data-v="0.025">2.5%</div>
+        <div data-v="0.03">3%</div>
+        <div data-v="0.035">3.5%</div>
+        <div data-v="0.04">4%</div>
+      </div>
+      <div class="hint">Riservato: non stampato nei preventivi cliente.</div>
+    </div>
+
+    <div class="field" style="margin-top:10px;">
+      <label>Anticipo</label>
+      <div class="toggle-group" id="anticipoTypeToggle">
+        <div data-v="costanti" class="active">Canoni Costanti</div>
+        <div data-v="anticipo">Con Anticipo</div>
+      </div>
+      <div class="hint">Canoni Costanti: rata fissa per tutta la durata. Con Anticipo: prima rata anticipata.</div>
+    </div>
+
+    <div class="field" id="anticipoField" style="margin-top:16px;display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;">
+        <div style="flex:1;">
+          <label>Anticipo (%)</label>
+          <input type="number" id="anticipoPct" value="0" min="0" max="30" step="1">
+        </div>
+        <div style="flex:1;text-align:right;">
+          <label style="display:block;color:var(--grey-light);">in Euro</label>
+          <div id="anticipoEuro" style="font-size:1.1rem;font-weight:700;color:var(--blue);padding:10px 11px;background:#fbfcfd;border:1px solid var(--border);border-radius:8px;">€ 0,00</div>
+        </div>
+      </div>
+      <div class="hint">Percentuale di anticipo sulla prima rata. Massimo 30% dell'imponibile.</div>
+    </div>
+
+    <div class="field" style="margin-top:10px;">
+      <label>Riscatto (%) – Max 20%</label>
+      <input type="number" id="vrPercent" value="1" min="0" max="20" step="0.1">
+      <div class="hint">Percentuale di riacquisto finale sul valore iniziale.</div>
+    </div>
+  </div>
+
+  <div class="card warn no-print" id="warnBox" style="display:none;"></div>
+
+  <!-- RISULTATI -->
+  <div class="card" id="resultsCard">
+    <h2 class="no-print"><span class="num">3</span> Calcolo della rata mensile/trimestrale</h2>
+    <div class="period-badge" id="periodBadge"></div>
+    
+    <div class="result-card">
+      <div class="result-row highlight">
+        <span class="label">Parametri di calcolo</span>
+        <span class="value"></span>
+      </div>
+      <div class="result-row">
+        <span class="label">Imponibile</span>
+        <span class="value" id="resImponibile">€ 50.000,00</span>
+      </div>
+      <div class="result-row">
+        <span class="label">Anticipo</span>
+        <span class="value" id="resAnticipo">1° canone: €1.234,56</span>
+      </div>
+      <div class="result-row">
+        <span class="label">Durata</span>
+        <span class="value" id="resDurata">48 mesi</span>
+      </div>
+      <div class="result-row">
+        <span class="label">N. Canoni</span>
+        <span class="value" id="resNumCanoni">48</span>
+      </div>
+      <div class="result-row">
+        <span class="label">IRS per durata</span>
+        <span class="value" id="resIRS">2,74%</span>
+      </div>
+      <div class="result-row">
+        <span class="label">Spread lordo</span>
+        <span class="value" id="resSpread">1,50%</span>
+      </div>
+      <div class="result-row">
+        <span class="label">TAN (Tasso Annuale Nominale)</span>
+        <span class="value" id="resTAN">4,24%</span>
+      </div>
+      <div class="result-row highlight">
+        <span class="label">Rata (IVA escl.)</span>
+        <span class="value" id="resRata" style="font-size:1.15rem;color:var(--accent);">€ 1.234,56</span>
+      </div>
+    </div>
+
+    <div class="summary-grid">
+      <div class="summary-box">
+        <div class="sb-label">Spese di istruttoria</div>
+        <div class="sb-value" id="boxIstruttoria">€ 0,00</div>
+      </div>
+      <div class="summary-box accent">
+        <div class="sb-label">Riscatto</div>
+        <div class="sb-value" id="boxRiacquisto">€ 500,00</div>
+      </div>
+    </div>
+  </div>
+
+    <h2><span class="num">4</span> Condizioni economiche e assicurative</h2>
+    <ul class="info-list" id="infoList">
+      <li><span class="lbl">Assicurazione All Risk</span><span class="val">Compresa nei canoni / Da quotare</span></li>
+    </ul>
+  </div>
+
+  <!-- PULSANTI AZIONI -->
+  <div class="actions no-print">
+    <button class="primary" onclick="stampaPreventivo()">Stampa preventivo</button>
+    <button class="secondary" id="resetBtn">Azzera campi</button>
+  </div>
+
+  <footer class="legal no-print">
+    Preventivo indicativo valido 30 giorni. Documento riservato alla rete commerciale Geco Finance.
+  </footer>
+
+</div>
+
+<script>
+// ============ TABELLE SPREAD LORDO (da file Excel) ============
+const SPREAD_TABLE = {
+  "5000": {     // Fascia 5.000-15.000
+    "0": 0.045, "0.005": 0.0475, "0.01": 0.05, "0.015": 0.052, 
+    "0.02": 0.0545, "0.025": 0.057, "0.03": 0.0595, "0.035": 0.0615, "0.04": 0.064
+  },
+  "15000": {    // Fascia 15.001-25.000
+    "0": 0.0425, "0.005": 0.045, "0.01": 0.0475, "0.015": 0.0495, 
+    "0.02": 0.052, "0.025": 0.0545, "0.03": 0.057, "0.035": 0.059, "0.04": 0.0615
+  },
+  "25000": {    // Fascia 25.001-50.000
+    "0": 0.04, "0.005": 0.0425, "0.01": 0.045, "0.015": 0.047, 
+    "0.02": 0.0495, "0.025": 0.052, "0.03": 0.0545, "0.035": 0.0565, "0.04": 0.059
+  },
+  "50000": {    // Fascia 50.001-70.000
+    "0": 0.0375, "0.005": 0.04, "0.01": 0.0425, "0.015": 0.0445, 
+    "0.02": 0.047, "0.025": 0.0495, "0.03": 0.052, "0.035": 0.054, "0.04": 0.058
+  },
+  "70000": {    // Fascia 70.001-125.000
+    "0": 0.0355, "0.005": 0.038, "0.01": 0.0405, "0.015": 0.0425, 
+    "0.02": 0.045, "0.025": 0.0475, "0.03": 0.05, "0.035": 0.053, "0.04": 0.056
+  },
+  "125000": {   // Fascia 125.001-250.000
+    "0": 0.03, "0.005": 0.0325, "0.01": 0.035, "0.015": 0.037, 
+    "0.02": 0.0395, "0.025": 0.042, "0.03": 0.0445, "0.035": "ND", "0.04": "ND"
+  },
+  "250000": {   // Fascia 250.001-500.000
+    "0": 0.027, "0.005": 0.0295, "0.01": 0.032, "0.015": 0.034, 
+    "0.02": 0.037, "0.025": "ND", "0.03": "ND", "0.035": "ND", "0.04": "ND"
+  }
+};
+
+// Indici IRS (lookupable by duration in years)
+const IRS_RATES = {
+  "3": 0.0273,  // 36 mesi
+  "4": 0.0274,  // 48 mesi
+  "5": 0.0275,  // 60 mesi
+  "6": 0.0278,  // 72 mesi
+  "7": 0.0282   // 84 mesi
+};
+
+// Indici EURIBOR (tasso indicizzato)
+const EURIBOR_RATES = {
+  "3": 0.0235,  // 36 mesi
+  "4": 0.0235,  // 48 mesi
+  "5": 0.0235,  // 60 mesi
+  "6": 0.0235,  // 72 mesi
+  "7": 0.0235   // 84 mesi
+};
+
+// Stato applicazione
+let state = {
+  duration: 48,
+  periodicity: "mensile",
+  commission: 0.02,
+  vrPercent: 1,
+  anticipoType: "costanti",
+  anticipoPct: 0,
+  tassType: "fisso"
+};
+
+// Utility: formattazione valuta
+const eur = (n) => {
+  const num = parseFloat(n) || 0;
+  return num.toLocaleString('it-IT', {
+    style: 'currency',
+    currency: 'EUR',
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+};
+
+// Utility: arrotondamento a 2 decimali
+const round2 = (n) => Math.round(n * 100) / 100;
+
+// Determina la fascia di importo
+function getFascia(valore) {
+  if(valore < 15000) return "5000";
+  if(valore <= 25000) return "15000";
+  if(valore <= 50000) return "25000";
+  if(valore <= 70000) return "50000";
+  if(valore <= 125000) return "70000";
+  if(valore <= 250000) return "125000";
+  if(valore <= 500000) return "250000";
+  return null;
+}
+
+// Ottiene lo spread dalla tabella
+function getSpread(valore, commission) {
+  const fascia = getFascia(valore);
+  if(!fascia) return null;
+  const commStr = String(commission);
+  const spread = SPREAD_TABLE[fascia][commStr];
+  return (spread === "ND") ? null : spread;
+}
+
+// Calcola il numero di canoni in base a periodicità
+function getNumCanoni(duration, periodicity) {
+  if(periodicity === "mensile") return duration;
+  if(periodicity === "trimestrale") return Math.round(duration / 3);
+  return 0;
+}
+
+// Calcola il TAN (IRS + Spread)
+function calcTAN(valore, duration, commission, tassType = "fisso") {
+  const durationYears = Math.round(duration / 12);
+  
+  // Scegli l'indice base (IRS o EURIBOR)
+  let baseRate;
+  if(tassType === "indicizzato") {
+    baseRate = EURIBOR_RATES[String(durationYears)];
+  } else {
+    baseRate = IRS_RATES[String(durationYears)];
+  }
+  
+  if(!baseRate) return null;
+  
+  const spread = getSpread(valore, commission);
+  if(spread === null) return null;
+  
+  return baseRate + spread;
+}
+
+// Calcola la rata usando PMT di Excel
+function calcRata(imponibile, valore, duration, periodicity, commission, vrPercent, anticipoPct, anticipoType, tassType = "fisso") {
+  let numCanoni = getNumCanoni(duration, periodicity);
+  const tan = calcTAN(valore, duration, commission, tassType);
+  
+  if(!tan || numCanoni === 0) return null;
+  
+  // Calcolo del valore residuo in euro
+  const vr = round2((vrPercent / 100) * valore);
+  
+  // Converte percentuale anticipoInput in euro
+  const anticipoPctValue = anticipoPct || 0;
+  const anticipoEffettivo = round2((anticipoPctValue / 100) * imponibile);
+  
+  // Validazione: massimo 30% dell'imponibile
+  const maxAnticipo = round2((30 / 100) * imponibile);
+  const anticipoFinal = Math.min(anticipoEffettivo, maxAnticipo);
+  
+  // Tasso periodico (mensile o trimestrale)
+  let ratePerPeriod;
+  if(periodicity === "mensile") {
+    ratePerPeriod = tan / 12;
+  } else {
+    ratePerPeriod = tan / 4;  // trimestrale
+  }
+  
+  // Determina type e numero canoni in base al tipo di anticipo
+  let type = 0;  // posticipato di default
+  if(anticipoType === "costanti") {
+    type = 1;  // anticipato (canoni costanti)
+  } else {
+    type = 0;  // posticipato (con anticipo)
+    // Se c'è anticipo, il numero di canoni non include il primo canone anticipato
+    numCanoni = Math.max(1, numCanoni - 1);
+  }
+  
+  // Formula PMT di Excel:
+  // type = 0 (posticipato): pmt = rate * (pv * (1+rate)^nper + fv) / ((1+rate)^nper - 1)
+  // type = 1 (anticipato): pmt = pmt_type0 / (1 + rate)
+  
+  const pow_one_plus_rate = Math.pow(1 + ratePerPeriod, numCanoni);
+  
+  // Calcola PMT posticipato (senza arrotondare qui)
+  const numerator_type0 = ratePerPeriod * (-(imponibile - anticipoFinal) * pow_one_plus_rate + vr);
+  const denominator_type0 = pow_one_plus_rate - 1;
+  let rata = Math.abs(numerator_type0 / denominator_type0);
+  
+  // Se type=1 (anticipato), sconta di un periodo
+  if(type === 1) {
+    rata = rata / (1 + ratePerPeriod);
+  }
+  
+  // Arrotonda SOLO al finale
+  rata = round2(rata);
+  
+  return { rata, anticipoEffettivo: anticipoFinal, maxAnticipo };
+}
+
+// Spese di istruttoria
+function speseIstruttoria(valore) {
+  if(valore > 100000) return null;  // "da quantificare"
+  return 0;
+}
+
+// Impegno riacquisto (1%)
+function impegnoRiacquisto(valore) {
+  return round2(0.01 * valore);
+}
+
+// Calcolo Iper Ammortamento
+
+// Render tabella personalizzazione tassi
+
+// Render principale
+function render() {
+  const valInput = document.getElementById('valore');
+  let v = parseFloat(valInput.value);
+  if(isNaN(v)) v = 0;
+
+  const warnBox = document.getElementById('warnBox');
+  const resultsCard = document.getElementById('resultsCard');
+  const anticipoField = document.getElementById('anticipoField');
+
+  // Mostra/nascondi campo anticipo in base a tipo
+  if(state.anticipoType === 'anticipo') {
+    anticipoField.style.display = 'block';
+  } else {
+    anticipoField.style.display = 'none';
+  }
+
+  // Validazione
+  if(v < 5000) {
+    warnBox.style.display = 'block';
+    warnBox.innerHTML = '<strong>Importo minimo:</strong> €5.000';
+    resultsCard.style.display = 'none';
+    return;
+  }
+  if(v > 500000) {
+    warnBox.style.display = 'block';
+    warnBox.innerHTML = '<strong>Importo massimo:</strong> €500.000. Per importi superiori richiedere quotazione personalizzata.';
+    resultsCard.style.display = 'none';
+    return;
+  }
+
+  warnBox.style.display = 'none';
+  resultsCard.style.display = 'block';
+
+  // Badge periodicità
+  const periodLabel = state.periodicity === 'mensile' ? 'Canoni Mensili' : 'Canoni Trimestrali';
+  document.getElementById('periodBadge').textContent = periodLabel;
+
+  // Leggi anticipo percentuale dal form
+  const anticipoPct = parseFloat(document.getElementById('anticipoPct').value) || 0;
+
+  // Calcola e mostra importo anticipo in euro
+  const anticipoEuroImporto = round2((anticipoPct / 100) * v);
+  document.getElementById('anticipoEuro').textContent = eur(anticipoEuroImporto);
+
+  // Calcola rata
+  const result = calcRata(v, v, state.duration, state.periodicity, state.commission, state.vrPercent, anticipoPct, state.anticipoType, state.tassType);
+  const numCanoni = getNumCanoni(state.duration, state.periodicity);
+  const tan = calcTAN(v, state.duration, state.commission);
+
+  if(!result || !tan) {
+    warnBox.style.display = 'block';
+    warnBox.innerHTML = '<strong>Parametri non validi:</strong> Alcuni parametri non hanno una quotazione disponibile. Contattare per offerta personalizzata.';
+    resultsCard.style.display = 'none';
+    return;
+  }
+
+  const rata = result.rata;
+  const anticipoEffettivo = result.anticipoEffettivo;
+  const maxAnticipo = result.maxAnticipo;
+
+  // Validazione anticipo: massimo 30%
+  if(anticipoPct > 30 && state.anticipoType === 'anticipo') {
+    warnBox.style.display = 'block';
+    warnBox.innerHTML = `<strong>Anticipo massimo consentito:</strong> 30%`;
+    document.getElementById('anticipoPct').value = 30;
+    return;
+  }
+
+  // Calcola IRS e Spread per visualizzazione
+  const durationYears = Math.round(state.duration / 12);
+  const irs = IRS_RATES[String(durationYears)];
+  const spread = getSpread(v, state.commission);
+
+  // Aggiorna i risultati
+  document.getElementById('resImponibile').textContent = eur(v);
+  document.getElementById('resDurata').textContent = state.duration + ' mesi';
+  document.getElementById('resNumCanoni').textContent = numCanoni;
+  if(irs && spread !== null) {
+    document.getElementById('resIRS').textContent = (irs * 100).toFixed(3) + '%';
+    document.getElementById('resSpread').textContent = (spread * 100).toFixed(3) + '%';
+  }
+  document.getElementById('resTAN').textContent = (tan * 100).toFixed(2) + '%';
+  document.getElementById('resAnticipo').textContent = state.anticipoType === 'anticipo' ? anticipoPct + '% - ' + eur(anticipoEffettivo) : '1° canone: ' + eur(rata);
+  document.getElementById('resRata').textContent = eur(rata);
+
+  // Spese e impegno riacquisto
+  const si = speseIstruttoria(v);
+  const vrEuro = round2((state.vrPercent / 100) * v);
+  
+  document.getElementById('boxIstruttoria').textContent = si === null ? 'Da quantificare' : eur(si);
+  document.getElementById('boxRiacquisto').textContent = eur(vrEuro);
+
+  // Info list
+  const assicurazione = v > 100000 ? 'Da quotare in base a rischio' : 'Compresa nei canoni, a cura e carico dell\'ente concedente';
+  const anticipoLabel = state.anticipoType === 'anticipo' ? `Anticipo pagato<span class="val">${eur(anticipoEffettivo)}</span>` : `Nessun anticipo<span class="val">€ 0,00</span>`;
+  
+  document.getElementById('infoList').innerHTML = `
+    <li><span class="lbl">Valore imponibile (IVA escl.)</span><span class="val">${eur(v)}</span></li>
+    <li><span class="lbl">Anticipo</span><span class="val">${state.anticipoType === 'anticipo' ? anticipoPct + '% - ' + eur(anticipoEffettivo) : '1° canone: ' + eur(rata)}</span></li>
+    <li><span class="lbl">Riscatto (${state.vrPercent}%)</span><span class="val">${eur(vrEuro)}</span></li>
+    <li><span class="lbl">Rata ${state.periodicity} (IVA escl.)</span><span class="val">${eur(rata)}</span></li>
+    <li><span class="lbl">Canoni totali</span><span class="val">${eur(rata * numCanoni)}</span></li>
+    <li><span class="lbl">Spese di incasso</span><span class="val">€4,50 per rata</span></li>
+    <li><span class="lbl">Assicurazione All Risk</span><span class="val">${assicurazione}</span></li>
+  `;
+
+  // Aggiorna Iper Ammortamento
+  
+  // Aggiorna tabella tassi
+}
+
+// Event listeners
+document.getElementById('durationToggle').addEventListener('click', e => {
+  const t = e.target.closest('div[data-v]');
+  if(!t) return;
+  state.duration = parseInt(t.getAttribute('data-v'));
+  document.querySelectorAll('#durationToggle div').forEach(d => d.classList.remove('active'));
+  t.classList.add('active');
+  render();
+});
+
+document.getElementById('periodicityToggle').addEventListener('click', e => {
+  const t = e.target.closest('div[data-v]');
+  if(!t) return;
+  state.periodicity = t.getAttribute('data-v');
+  document.querySelectorAll('#periodicityToggle div').forEach(d => d.classList.remove('active'));
+  t.classList.add('active');
+  render();
+});
+
+document.getElementById('tassTypeToggle').addEventListener('click', e => {
+  const t = e.target.closest('div[data-v]');
+  if(!t) return;
+  state.tassType = t.getAttribute('data-v');
+  document.querySelectorAll('#tassTypeToggle div').forEach(d => d.classList.remove('active'));
+  t.classList.add('active');
+  render();
+});
+
+document.getElementById('anticipoTypeToggle').addEventListener('click', e => {
+  const t = e.target.closest('div[data-v]');
+  if(!t) return;
+  state.anticipoType = t.getAttribute('data-v');
+  document.querySelectorAll('#anticipoTypeToggle div').forEach(d => d.classList.remove('active'));
+  t.classList.add('active');
+  render();
+});
+
+document.getElementById('commissionToggle').addEventListener('click', e => {
+  const t = e.target.closest('div[data-v]');
+  if(!t) return;
+  state.commission = parseFloat(t.getAttribute('data-v'));
+  document.querySelectorAll('#commissionToggle div').forEach(d => d.classList.remove('active'));
+  t.classList.add('active');
+  render();
+});
+
+document.getElementById('valore').addEventListener('input', render);
+document.getElementById('vrPercent').addEventListener('input', render);
+document.getElementById('anticipoPct').addEventListener('input', render);
+
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  document.getElementById('clienteNome').value = '';
+  document.getElementById('clienteRef').value = '';
+  document.getElementById('agente').value = '';
+  document.getElementById('descrBene').value = '';
+  document.getElementById('valore').value = 50000;
+  document.getElementById('vrPercent').value = 1;
+  document.getElementById('anticipoPct').value = 0;
+  state = { 
+    duration: 48, 
+    periodicity: "mensile", 
+    commission: 0.02, 
+    vrPercent: 1,
+    anticipoType: "costanti",
+    anticipoPct: 0,
+    tassType: "fisso"
+  };
+  document.querySelectorAll('#durationToggle div').forEach((d,i) => d.classList.toggle('active', d.getAttribute('data-v')==='48'));
+  document.querySelectorAll('#periodicityToggle div').forEach((d,i) => d.classList.toggle('active', i===0));
+  document.querySelectorAll('#tassTypeToggle div').forEach((d,i) => d.classList.toggle('active', i===0));
+  document.querySelectorAll('#commissionToggle div').forEach(d => d.classList.toggle('active', d.getAttribute('data-v')==='0.02'));
+  document.querySelectorAll('#anticipoTypeToggle div').forEach(d => d.classList.toggle('active', d.getAttribute('data-v')==='costanti'));
+  render();
+});
+
+// Inizializza data
+(function() {
+  const d = new Date();
+  document.getElementById('dataPrev').value = d.toISOString().slice(0,10);
+})();
+
+function stampaPreventivo() {
+  // Nascondi i campi input vuoti prima della stampa
+  const inputs = document.querySelectorAll('input[type="text"], input[type="number"], input[type="date"], textarea');
+  const hiddenFields = [];
+  
+  inputs.forEach(input => {
+    if (!input.value || input.value.trim() === '') {
+      input.style.display = 'none';
+      hiddenFields.push(input);
+    }
+  });
+  
+  // Stampa
+  window.print();
+  
+  // Ripristina i campi nascosti dopo la stampa
+  setTimeout(() => {
+    hiddenFields.forEach(input => {
+      input.style.display = '';
+    });
+  }, 100);
+}
+
+// Render iniziale
+render();
+</script>
+</body>
+</html>
